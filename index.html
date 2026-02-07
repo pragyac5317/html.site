@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Week 💘</title>
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Poppins',sans-serif;
+  }
+
+  .card{
+    background:white;
+    width:90%;
+    max-width:380px;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+    z-index:2;
+    animation:pop .6s ease;
+  }
+
+  @keyframes pop{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+
+  h1{color:#e63946;margin-bottom:5px}
+  .daily{font-size:.95rem;margin:12px 0;color:#444}
+
+  .float{
+    position:absolute;
+    bottom:-40px;
+    animation:float 6s linear infinite;
+    opacity:.8;
+  }
+  @keyframes float{
+    0%{transform:translateY(0);opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-110vh);opacity:0}
+  }
+
+  .teddy{
+    position:absolute;
+    bottom:-120px;
+    font-size:4rem;
+    animation:knock 3s ease-in-out infinite;
+  }
+  @keyframes knock{
+    0%{bottom:-120px}
+    50%{bottom:40px}
+    100%{bottom:-120px}
+  }
+
+  .buttons{
+    margin-top:15px;
+    display:none;
+    justify-content:space-around;
+  }
+  button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+  }
+  .yes{background:#e63946;color:white}
+  .no{background:#adb5bd;color:white}
+
+  .hidden{
+    display:none;
+    margin-top:15px;
+    font-size:.9rem;
+    line-height:1.6;
+    color:#444;
+    animation:fade 1.2s ease;
+  }
+  @keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+  }
+
+  .revealBtn{
+    margin-top:15px;
+    padding:10px 18px;
+    border-radius:25px;
+    border:none;
+    background:#ffccd5;
+    cursor:pointer;
+  }
+
+  /* YES celebration screen */
+  .celebration{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.97);
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+    text-align:center;
+  }
+
+  .celebration h2{
+    color:#e63946;
+    font-size:1.8rem;
+    margin-bottom:10px;
+  }
+
+  .squirrel{
+    font-size:4rem;
+    animation:bounce 1.5s infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+  }
+#pageLock{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.lockBox{
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:80%;
+  max-width:320px;
+  color:white;
+  box-shadow:0 0 30px rgba(255,255,255,.15);
+}
+
+.lockBox input{
+  width:100%;
+  padding:10px;
+  margin:15px 0;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+.lockBox button{
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  background:#e63946;
+  color:white;
+  cursor:pointer;
+}
+
+#pageError{
+  display:none;
+  color:#ff6b6b;
+  font-size:.85rem;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div id="pageLock">
+  <div class="lockBox">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="pagePassword" placeholder="Only you know this 🤍">
+    <button onclick="unlockPage()">Unlock</button>
+    <p id="pageError">Wrong password 🙈</p>
+  </div>
+</div>
+
+<div class="card" id="mainCard">
+  <h1>💘 Nikhil 💘</h1>
+  <div class="daily" id="dailyText"></div>
+
+  <button class="revealBtn" id="revealBtn" style="display:none">
+    Tap for something meant only for you 🤍
+  </button>
+<div class="hidden" id="passwordBox">
+  <p>🔒 Enter the password</p>
+  <input type="password" id="passwordInput" placeholder="Hint: your nickname 💭"
+         style="padding:10px;border-radius:20px;border:1px solid #ccc;width:80%;text-align:center;">
+  <br><br>
+  <button onclick="checkPassword()" class="revealBtn">Unlock 🤍</button>
+  <p id="errorMsg" style="color:#e63946;font-size:.85rem;display:none;">
+    Oops… that’s not it 🙈
+  </p>
+</div>
+
+
+  <div class="hidden" id="hiddenMsg">
+    There are some feelings that arrive quietly, like a gentle evening breeze—you don’t notice them at first, but suddenly, they’re everywhere. That’s how you found your way into my heart. Somewhere between shared words and unspoken moments, you became someone my thoughts return to, again and again.<br><br>
+
+    You have this rare way of making the world slow down. Your presence feels like warmth on a cold day, like calm after noise. I admire you more than I can easily say—your kindness, your ease, the way you exist so genuinely. Being around you feels like something honest and beautiful, something my heart understands without explanation.<br><br>
+
+    So today, with love and sincerity wrapped I would love to ask you...
+will you be mine forever? will you let me be on your side even in your worst time? will you let me adore you for the rest of my life? will you let me hug you even when you are mad at me? will you be my valentine for the rest of our lifetime?....<br><br>
+
+   </div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>I love you so much bhaalu 💖</h2>
+  <div class="squirrel">🐿️</div>
+  <p>💋💋💋💋💋</p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">
+</audio>
+
+<script>
+  const dailyText = document.getElementById("dailyText");
+  const revealBtn = document.getElementById("revealBtn");
+  const hiddenMsg = document.getElementById("hiddenMsg");
+  const buttons = document.getElementById("buttons");
+  const music = document.getElementById("music");
+  const celebration = document.getElementById("celebration");
+  const noBtn = document.getElementById("noBtn");
+
+  let currentDay = 0;
+  let emojiInterval = null;
+
+  const days = [
+    { text: "🌹 Rose Day — Rose Day isn’t just about flowers, it’s about feelings.
+ If I could give you a rose, it wouldn’t be just for today—it would be for every quiet smile, every unspoken moment, and every time you unknowingly made my day better.
+Some people bring color into life the way roses do—gently, beautifully, and without trying.
+ Today, this rose carries one simple thought: you matter more than you know. ", emoji: "🌹", speed: 400 },
+    { text: "💌 Propose Day — Some feelings don’t arrive loudly.
+ They grow quietly, in little moments, in shared smiles, in thoughts that return without being invited. Somewhere along the way, you became that feeling for me.
+I don’t promise perfection, but I promise honesty, care, and a heart that chooses you—again and again. If you ever wonder whether someone sees you, understands you, and feels grateful for your presence… know that I do.
+So today, with calm courage and a hopeful heart, I want to ask—
+ would you let me be someone who walks beside you, cherishes you, and chooses you every day? 🤍", emoji: "💌", speed: 500 },
+    { text: "🍫 Chocolate Day — Some sweetness doesn’t come wrapped in foil—it comes in moments, smiles, and the quiet comfort of knowing someone cares. Just like chocolate, you have this way of making ordinary days feel softer and happier. Today isn’t about treats, really—it’s about the warmth you bring without even trying. And if I could, I’d choose you over every sweet thing, every single time.", emoji: "🍫", speed: 350 },
+    { text: "🧸 Teddy Day — Nikhil ji… this teddy has been officially appointed as your personal hug supplier.
+ Feeling tired? Hug.
+ Feeling bored? Hug.
+ Missing someone but pretending you’re not? BIG hug 😌
+It’s soft, slightly dramatic, and low-key jealous of the attention you get.
+ But don’t worry—it knows its place.
+ Its only mission is to sit by your side and remind you that someone out there thinks you’re adorable, special, and way too easy to smile about 🤍
+Handle with care though…
+ this teddy comes with unlimited affection and zero escape clauses 🧸✨", emoji: "🧸", teddy: true },
+    { text: "🤍 Promise Day — Aaj koi lambi qasmein nahi,
+ bas dil se nikla ek wada hai.
+Main wada karti hoon ke
+ tumhari khamoshi ko bhi samajhne ki koshish karungi,
+ tumhari muskurahat ki hifazat karungi.
+Har haal mein sach ka saath dungi,
+ har mod par izzat aur ehsaas ban kar rahungi.
+Agar kabhi raaste mushkil ho jaayein,
+ toh mera wada hai—
+ main kahin nahi jaungi,
+ bas tumhara haath thame rahunga/rahungi.
+Yeh wada sirf aaj ka nahi,
+ yeh wada dil ka hai 🤍", emoji: "🤍", speed: 450 },
+    { text: "🤗 Hug Day — Some hugs are more than just an embrace—they’re a promise, a comfort, a quiet way of saying I’m here. If I could hold you right now, I wouldn’t rush it. I’d want that hug to last long enough for the world to fade, long enough for you to feel how deeply you’re cared for.
+Being close to you feels like peace. Like warmth that settles gently into the heart. In a hug with you, everything feels right—safe, calm, and beautifully real. Even when words fail me, my heart knows exactly where it belongs.
+So today, on Hug Day, imagine my arms around you, holding you with all the affection I may not always say out loud. This hug is full of love, meant only for you 🤗🤍", emoji: "🤗", speed: 450 },
+    { text: "💋 Kiss Day — Some kisses aren’t about lips at all.
+ They live in quiet smiles, lingering glances, and the comfort of knowing someone truly cares.
+ If I could send you one today, it would be gentle and warm—
+ a promise of affection, trust, and the kind of closeness that feels safe and real.
+Just a small moment, holding a lot of love 🤍", emoji: "💋", speed: 450 },
+    { text: "❤️ Valentine’s Day — Kuch log zindagi mein bohat khamoshi se aate hain,
+ na koi shor, na koi daawa—
+ magar dil ki poori duniya badal dete hain.
+ Tum bhi kuch aise hi aaye ho,
+ aahista se,
+ aur phir har ehsaas ka hissa ban gaye.
+Tumhari maujoodgi mein
+ waqt halka lagta hai,
+ dil ko ek ajeeb sa sukoon milta hai,
+ jaise thakay hue musafir ko
+ apna ghar mil gaya ho.
+Is Valentine’s Day par
+ main koi bade waaday nahi karti,
+ sirf dil ki sachai,
+ ehsaas ki garmi,
+aur tumhara intekhaab—
+ har din, har lamha.
+Tum khaas ho,
+ aur tumhara hona
+ mere liye ek khoobsurat nemat hai.
+Happy Valentine’s Day 🤍", emoji: "❤️", speed: 300, final: true }
+  ];
+
+  function floatEmoji(e) {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerText = e;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (20 + Math.random() * 25) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+
+  function showDay() {
+    if (emojiInterval) clearInterval(emojiInterval);
+    document.querySelectorAll(".teddy").forEach(t => t.remove());
+
+    const day = days[currentDay];
+    dailyText.innerText = day.text;
+
+    if (day.teddy) {
+      const t = document.createElement("div");
+      t.className = "teddy";
+      t.innerText = "🧸";
+      document.body.appendChild(t);
+    } else {
+      emojiInterval = setInterval(() => floatEmoji(day.emoji), day.speed);
+    }
+
+    if (day.final) {
+      revealBtn.style.display = "inline-block";
+    }
+
+    currentDay = Math.min(currentDay + 1, days.length - 1);
+  }
+
+  // FIRST TAP TO START
+  showDay();
+
+  // TAP ANYWHERE ON CARD TO MOVE TO NEXT DAY
+  document.getElementById("mainCard").addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON" || e.target.tagName === "INPUT") return;
+  showDay();
+});
+
+  revealBtn.onclick = () => {
+  document.getElementById("passwordBox").style.display = "block";
+};
+
+
+  function yesClicked() {
+    celebration.style.display = "flex";
+    setInterval(() => floatEmoji("💋"), 250);
+    setInterval(() => floatEmoji("💖"), 300);
+  }
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "relative";
+    noBtn.style.left = Math.random() * 80 + "px";
+  });
+
+const correctPassword = "MyBesharam"; // 
+
+function checkPassword(){
+  const input = document.getElementById("passwordInput").value;
+  const error = document.getElementById("errorMsg");
+
+  if(input === correctPassword){
+  document.getElementById("passwordBox").style.display = "none";
+  hiddenMsg.style.display = "block";
+  buttons.style.display = "flex";
+  music.play();
+} else {
+    error.style.display = "block";
+  }
+}
+const pageLockPassword = "Ajuba"; // 🔐 CHANGE THIS
+
+function unlockPage(){
+  const input = document.getElementById("pagePassword").value;
+  const error = document.getElementById("pageError");
+
+  if(input === pageLockPassword){
+  document.getElementById("pageLock").style.display = "none";
+  error.style.display = "none";
+} else {
+    error.style.display = "block";
+  }
+}
+
+</script>
+
+
+</body>
+</html>
